@@ -214,8 +214,7 @@ label:has(.toggle:not(:checked)) ~ *, .deleted { opacity:.5; }
 const socket = io();
 socket.on('error', error => console.warn(error));
 let say = msg => socket.emit('say', msg);
-
-const roomname = decodeURI(window.location.search.slice(1)) || 'lobby';
+const roomname = decodeURIComponent(window.location.search.slice(1)) || 'lobby';
 const basetitle = document.title = roomname+' | ankabuta pwa';
 const get = id => document.getElementById(id);
 onsubmit = e => e.preventDefault();
@@ -228,7 +227,7 @@ onbeforeunload = e => {
 };
 
 get('roomform').onsubmit = e => {
-	location.search = get('roomtext').value;
+	location.search = encodeURIComponent(get('roomtext').value.trim());
 };
 
 let sidebarwidth = get('sidebar').offsetWidth;
@@ -876,7 +875,7 @@ socket.once('hi', async (roomdata, key) => {
 			span.classList.add(['count', 'name', 'lock'][i]);
 			roomlink.append(span);
 		}
-		roomlink.href = '?'+name;
+		roomlink.href = '?'+encodeURIComponent(name);
 		if(name == roomname) {
 			islocked = room.locked;
 			roomlink.id = 'here';
