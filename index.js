@@ -140,7 +140,7 @@ io.on('connection', socket => {
 	let roomname = 'lobby';
 	try {
 		const query = new URL(socket.handshake.headers.referer).search.slice(1);
-		if(query) roomname = decodeURI(query);
+		if(query) roomname = decodeURIComponent(query);
 	} catch {}
 	let room = rooms.get(roomname);
 	let ghost;
