@@ -10,9 +10,9 @@
 :root { --bg-color1a:#8e3ba5; --bg-color1b:#6a3190; --color1:#fff; --bg-color2a:#fff; --bg-color2b:#fff; --color2:#000; --bg-color3a:#fff; --bg-color3b:#fff; --color3:#000; --bg-color:transparent; --color:var(--color3); }
 :focus { outline:2px solid currentColor; outline-offset:-2px; }
 a:focus { text-decoration:none; outline-offset:0; }
-#sidebar, #scrolldown, #msgform, #buttons { background-image:linear-gradient(to bottom, var(--bg-color1a), var(--bg-color1b)); color:var(--color1); }
+#sidebar, #status, #scrolldown, #msgform, #buttons { background-image:linear-gradient(to bottom, var(--bg-color1a), var(--bg-color1b)); color:var(--color1); }
 body { background-image:linear-gradient(to bottom, var(--bg-color2a), var(--bg-color2b)); color:var(--color2); }
-.edge, #commands, #status { background-image:linear-gradient(to bottom, var(--bg-color3a), var(--bg-color3b)); color:var(--color3); }
+.edge, #commands { background-image:linear-gradient(to bottom, var(--bg-color3a), var(--bg-color3b)); color:var(--color3); }
 
 * { box-sizing:border-box; margin:0; padding:0; tab-size:2; word-break:break-word; background-attachment:fixed }
 body, input, textarea { font-size:16px; }
@@ -74,7 +74,7 @@ label:has(.toggle:not(:checked)) ~ *, .deleted { opacity:.5; }
 #join { width:100%; height:100%; }
 .clickable { cursor:default; }
 #scrolldown { display:none; text-align:center; position:fixed; position-anchor:--anchor; bottom:anchor(bottom); justify-self:anchor-center; min-width:calc(anchor-size(width) / 2); max-width:calc(anchor-size(width) - 6px); max-height:20px; margin:3px; overflow:hidden; background-color:ButtonFace; color:ButtonText; padding-top:5px; padding-bottom:20px; }
-#status { border:2px solid var(--color5); text-align:center; margin:1px; }
+#status { border:2px solid currentColor; text-align:center; margin:1px; }
 #status:empty, #commands:empty, #preview:empty { padding:0; margin:0; border:none; }
 #commands > div, #preview { max-height:50px; }
 #commands, #preview { border-top:2px solid var(--color0); overflow:hidden; }
@@ -385,7 +385,17 @@ let draft = '';
 
 const stylecheck = document.querySelector('#style input');
 const styletext = document.querySelector('#style textarea');
-const savedstyle = localStorage.getItem('style') ?? '* {\n	--bg-color1: black;\n	--color1: white;\n	--bg-color2: black;\n	--color2: white;\n	--bg-color3: black;\n	--color3: white;\n}';
+const savedstyle = localStorage.getItem('style') ?? `* {
+	--bg-color1a: black;
+	--bg-color1b: black;
+	--color1: white;
+	--bg-color2a: black;
+	--bg-color2b: black;
+	--color2: white;
+	--bg-color3a: black;
+	--bg-color3b: black;
+	--color3: white;
+}`;
 stylecheck.checked = savedstyle[0] == ' ';
 styletext.value = savedstyle.trim();
 let stylesheet;
