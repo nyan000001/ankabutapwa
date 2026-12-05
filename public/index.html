@@ -7,17 +7,14 @@
 <title>ankabuta pwa</title>
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <style>
-:root { --color0:#ccc; --color1:#000;  --color2:#fff; --color3:#000;  --color4:#eee; --color5:#000;  --bg-color:transparent; --color:var(--color3); }
+:root { --bg-color1a:#8e3ba5; --bg-color1b:#6a3190; --color1:#fff; --bg-color2a:#fff; --bg-color2b:#fff; --color2:#000; --bg-color3a:#fff; --bg-color3b:#fff; --color3:#000; --bg-color:transparent; --color:var(--color3); }
 :focus { outline:2px solid currentColor; outline-offset:-2px; }
 a:focus { text-decoration:none; outline-offset:0; }
-body { background:var(--color2); color:var(--color3); }
-#sidebar, #scrolldown, #msgform, #buttons { background:var(--color0); color:var(--color1); }
-.edge, #commands, #status { background:var(--color4); color:var(--color5); }
-#status { border:2px solid var(--color5); position:fixed; }
-#status { pointer-events:none; bottom:2px; left:2px; }
-#status:empty, #commands:empty, #preview:empty { display:none; }
+#sidebar, #scrolldown, #msgform, #buttons { background-image:linear-gradient(to bottom, var(--bg-color1a), var(--bg-color1b)); color:var(--color1); }
+body { background-image:linear-gradient(to bottom, var(--bg-color2a), var(--bg-color2b)); color:var(--color2); }
+.edge, #commands, #status { background-image:linear-gradient(to bottom, var(--bg-color3a), var(--bg-color3b)); color:var(--color3); }
 
-* { box-sizing:border-box; margin:0; padding:0; tab-size:2; word-break:break-word; }
+* { box-sizing:border-box; margin:0; padding:0; tab-size:2; word-break:break-word; background-attachment:fixed }
 body, input, textarea { font-size:16px; }
 html, body, #wrapper { height:100dvh; }
 dialog::backdrop { background-color:#00000099; }
@@ -30,22 +27,21 @@ dialog::backdrop { background-color:#00000099; }
 .hidden { display:none; }
 details { user-select:none; margin:2px; }
 summary { cursor:default; white-space:pre; font-weight:bold; }
-input, textarea, #scrolldown { border:none; outline:1px solid color-mix(in srgb, currentColor 20%, transparent); outline-offset:-1px; }
+input, textarea, #scrolldown { border:none; outline:1px solid color-mix(in srgb, currentColor 50%, transparent); outline-offset:-1px; }
 textarea { resize:none; }
 #status, textarea, input:not([type="color"]), summary { padding:6px; }
 #middle, .edge:not(:empty), #commands > div, #preview, .msg { padding:3px; }
 #dialog { margin:auto; text-align:center; padding:2px; }
 #cancel { display:block; margin:auto; }
 #dialog img { height:30px; }
-#dialog:not(:has(#login)) > #newimages:empty:before { content:'drop images here'; opacity:.5; font-style:italic; padding:30px; display:block; }
+#dialog:not(:has(#logintext)) > #newimages:empty:before { content:'drop images here'; opacity:.5; font-style:italic; padding:30px; display:block; }
 #loginform ~ #share, #loginform ~ #upload, #oldimages:empty ~ #share, #newimages:empty ~ #upload { display:none; }
-#wrapper { grid-template-rows:auto 1fr auto auto auto auto auto; grid-template-columns:auto auto 1fr auto; }
+#wrapper { grid-template-rows:auto auto 1fr auto auto auto auto auto; grid-template-columns:auto auto 1fr auto; }
 
-#burger { position:fixed; top:2px; left:2px; }
 #sidebar { grid-row:1 / -1; overflow-x:hidden; resize:horizontal; width:25vw; }
-#codebox, #style textarea { white-space:pre; scroll-padding:3px; }
+#codetext, #style textarea { white-space:pre; scroll-padding:3px; }
 .error { outline-color:#f00; }
-#style textarea, #msgbox { field-sizing:content; }
+#style textarea, #msgtext { field-sizing:content; }
 #roomlist { display:table; width:100%; border-spacing:0 2px; }
 #roomlist > a { display:table-row; text-decoration:none; white-space:nowrap; }
 #roomlist > a > * { display:table-cell; padding:4px; }
@@ -58,13 +54,13 @@ textarea { resize:none; }
 #personalsettings > div { margin:0 0 3px 0; }
 label:has(.toggle:not(:checked)) ~ *, .deleted { opacity:.5; }
 .volume { height:10px; z-index:10000; }
-#colors { grid-template-rows:repeat(3, auto); grid-auto-flow:column; }
-#colors > input { width:100%; }
-#colors > output { text-align:center; }
+#colors {  }
+#colors input { width:100%; }
+#colors output { text-align:center; }
 #admin { display:block; margin:auto; }
 
 #top, #bottom { text-align:center; }
-#top, #bottom, #commands, #preview, #msgform, #buttons { grid-column:2 / -1; }
+#status, #top, #bottom, #commands, #preview, #msgform, #buttons { grid-column:2 / -1; }
 .msg { white-space:pre-wrap; background-color:var(--bg-color); }
 .color { color:var(--color); }
 .truncated, #commands, #scrolldown > .msg { font-size:90%; }
@@ -78,10 +74,12 @@ label:has(.toggle:not(:checked)) ~ *, .deleted { opacity:.5; }
 #join { width:100%; height:100%; }
 .clickable { cursor:default; }
 #scrolldown { display:none; text-align:center; position:fixed; position-anchor:--anchor; bottom:anchor(bottom); justify-self:anchor-center; min-width:calc(anchor-size(width) / 2); max-width:calc(anchor-size(width) - 6px); max-height:20px; margin:3px; overflow:hidden; background-color:ButtonFace; color:ButtonText; padding-top:5px; padding-bottom:20px; }
+#status { border:2px solid var(--color5); text-align:center; margin:1px; }
+#status:empty, #commands:empty, #preview:empty { padding:0; margin:0; border:none; }
 #commands > div, #preview { max-height:50px; }
 #commands, #preview { border-top:2px solid var(--color0); overflow:hidden; }
 #msgform { padding-top:2px; }
-#msgbox { display:block; width:100%; min-height:30px; max-height:200px; font-family:inherit; }
+#msgtext { display:block; width:100%; min-height:30px; max-height:200px; font-family:inherit; }
 #buttons { overflow-x:auto; }
 #buttons > input { height:100%; flex-shrink:0; }
 
@@ -110,7 +108,7 @@ label:has(.toggle:not(:checked)) ~ *, .deleted { opacity:.5; }
 <body>
 <dialog id="dialog">
 	<form id="loginform" class="flex">
-		<input id="login" spellcheck="false" placeholder="password" class="stretch">
+		<input id="logintext" spellcheck="false" placeholder="password" class="stretch">
 		<input type="submit" value="log in">
 	</form>
 	<div id="oldimages" class="flex"></div>
@@ -119,33 +117,40 @@ label:has(.toggle:not(:checked)) ~ *, .deleted { opacity:.5; }
 	<input type="button" id="upload" value="upload">
 	<input type="button" id="cancel" value="cancel">
 </dialog>
-<output id="status"></output>
-<input type="button" id="burger" value="☰" class="hidden">
 <div id="wrapper" class="grid">
 	<div id="sidebar" class="flex down scrollable">
 		<iframe id="video" class="hidden" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 		<form id="codeform" class="hidden flex down stretch">
-			<textarea id="codebox" spellcheck="false" class="stretch small"></textarea>
+			<textarea id="codetext" spellcheck="false" class="stretch small"></textarea>
 			<input type="submit" value="run">
 		</form>
 		<details id="roomsettings" class="hidden">
 			<summary>room settings</summary>
 			<form id="colorform" class="flex down">
-				<div id="colors" class="grid">
-					<output>a</output>
-					<input type="color" value="#CCCCCC" class="background">
-					<input type="color" value="#000000" class="text">
-					<output>a</output>
-					<input type="color" value="#FFFFFF" class="background">
-					<input type="color" value="#000000" class="text">
-					<output>a</output>
-					<input type="color" value="#EEEEEE" class="background">
-					<input type="color" value="#000000" class="text">
+				<div id="colors" class="flex">
+					<div class="flex down stretch">
+						<output>a</output>
+						<input type="color" value="#000000" class="background">
+						<input type="color" value="#000000" class="background">
+						<input type="color" value="#FFFFFF" class="text">
+					</div>
+					<div class="flex down stretch">
+						<output>a</output>
+						<input type="color" value="#FFFFFF" class="background">
+						<input type="color" value="#FFFFFF" class="background">
+						<input type="color" value="#000000" class="text">
+					</div>
+					<div class="flex down stretch">
+						<output>a</output>
+						<input type="color" value="#FFFFFF" class="background">
+						<input type="color" value="#FFFFFF" class="background">
+						<input type="color" value="#000000" class="text">
+					</div>
 				</div>
 				<input type="submit" value="set colors">
 			</form>
 			<form id="passwordform" class="flex down">
-				<input id="password" spellcheck="false" placeholder="room password">
+				<input id="passwordtext" spellcheck="false" placeholder="room password">
 				<input type="submit" value="set password">
 			</form>
 		</details>
@@ -153,7 +158,7 @@ label:has(.toggle:not(:checked)) ~ *, .deleted { opacity:.5; }
 			<summary>rooms</summary>
 			<div id="roomlist"></div>
 			<form id="roomform" class="flex">
-				<input id="room" spellcheck="false" placeholder="new room" class="stretch">
+				<input id="roomtext" spellcheck="false" placeholder="new room" class="stretch">
 				<input type="submit" value="go">
 			</form>
 		</details>
@@ -183,6 +188,7 @@ label:has(.toggle:not(:checked)) ~ *, .deleted { opacity:.5; }
 			<input type="button" id="admin" value="upload">
 		</details>
 	</div>
+	<output id="status"></output>
 	<div id="top" class="edge flex"></div>
 	<div id="left" class="edge scrollable"></div>
 	<main id="middle" class="scrollable">
@@ -194,10 +200,12 @@ label:has(.toggle:not(:checked)) ~ *, .deleted { opacity:.5; }
 	<div id="commands" class="code"></div>
 	<div id="preview" class="msg"></div>
 	<form id="msgform" class="flex">
-		<textarea id="msgbox" class="stretch" disabled></textarea>
+		<textarea id="msgtext" class="stretch" disabled></textarea>
 		<input type="submit" value="send" id="send" disabled>
 	</form>
 	<div id="buttons" class="flex">
+		<input type="button" id="hide" value="<">
+		<input type="button" id="show" value=">">
 		<input type="color" id="colorpicker" disabled>
 	</div>
 </div>
@@ -207,66 +215,71 @@ const socket = io();
 socket.on('error', error => console.warn(error));
 let say = msg => socket.emit('say', msg);
 
-const here = decodeURI(window.location.search.slice(1)) || 'lobby';
-const title = document.title = here+' | ankabuta pwa';
+const roomname = decodeURI(window.location.search.slice(1)) || 'lobby';
+const basetitle = document.title = roomname+' | ankabuta pwa';
 const get = id => document.getElementById(id);
 onsubmit = e => e.preventDefault();
-let action = 'host';
+let mode = 'unjoined'; // unjoined, guest, host or kicked
 let islocked = false;
-
-get('roomform').onsubmit = e => {
-	location.search = get('room').value;
+onbeforeunload = e => {
+	if(mode == 'guest' || mode == 'host') {
+		e.preventDefault();
+	}
 };
 
-let width = get('sidebar').offsetWidth;
+get('roomform').onsubmit = e => {
+	location.search = get('roomtext').value;
+};
+
+let sidebarwidth = get('sidebar').offsetWidth;
 ontouchstart = e => {
-	let offset = width - e.touches[0].pageX;
+	let offset = sidebarwidth - e.touches[0].pageX;
 	if(offset < 0) return;
 	ontouchmove = e => {
 		ontouchmove = e => {
-			if(width) {
-				width = e.touches[0].pageX + offset;
+			if(sidebarwidth) {
+				sidebarwidth = e.touches[0].pageX + offset;
 			} else {
 				offset = 0;
-				width = e.touches[0].pageX;
+				sidebarwidth = e.touches[0].pageX;
 			}
-			if(width < 40) {
-				width = 0;
-				get('burger').classList.remove('hidden');
-			} else {
-				get('burger').classList.add('hidden');
-			}
-			get('sidebar').style.width = width+'px';
+			get('sidebar').style.width = sidebarwidth+'px';
 		}
 	}
 	ontouchend = () => ontouchmove = ontouchend = null;
 };
-get('burger').onclick = () => {
-	get('burger').classList.add('hidden');
-	width = 100;
-	get('sidebar').style.width = width+'px';
+get('hide').onclick = () => {
+	sidebarwidth = 0;
+	get('sidebar').style.width = sidebarwidth+'px';
+};
+get('show').onclick = () => {
+	sidebarwidth = window.innerWidth/4;
+	get('sidebar').style.width = sidebarwidth+'px';
 };
 
 const create = (text, type) => {
 	let elem;
 	if(type == 'form') {
 		elem = document.createElement('form');
-		const words = text.split(' ');
+		const words = text.split('/');
+		const lastword = words.pop();
 		const inputs = [];
-		for(const value of words) {
+		for(const word of words) {
 			const input = document.createElement('input');
-			if(value[0] == '/') {
-				input.type = 'submit';
-				input.value = value.slice(1);
-			} else {
-				input.placeholder = value;
-				inputs.push(input);
-			}
+			input.placeholder = word;
 			elem.append(input);
+			inputs.push(input);
 		}
+		const submit = document.createElement('input');
+		submit.type = 'submit';
+		submit.value = lastword;
+		elem.append(submit);
 		elem.onsubmit = e => {
-			say('/'+e.submitter.value+' '+inputs.map(input => input.value.replaceAll(' ', '\u00A0')).join(' '));
-		}
+			const msg = '/'+e.submitter.value+' '+inputs.map(input => input.value.replaceAll(' ', '\u00A0')).join(' ');
+			say(msg);
+			inputhistory.push(msg);
+			historyindex = inputhistory.length;
+		};
 	} else if(type == 'img') {
 		elem = document.createElement('img');
 		if(/^https?:\/\//.test(text)) {
@@ -314,12 +327,12 @@ const parse = text => {
 		if(text[i] != '[') continue;
 		const match = types.find(arr => arr[1][0] == text[i+1]);
 		if(!match) continue;
-		const [type, [a, b]] = match;
+		const [type, [opener, closer]] = match;
 		let depth = 1;
 		for(let j = i+2; j < text.length; j++) {
-			if(text.slice(j, j+2) == '['+a) {
+			if(text.slice(j, j+2) == '['+opener) {
 				depth++;
-			} else if(text.slice(j, j+2) == b+']') {
+			} else if(text.slice(j, j+2) == closer+']') {
 				depth--;
 				if(!depth) {
 					return [...parse(text.slice(0, i)), create(text.slice(i+2, j), type), ...parse(text.slice(j+2))];
@@ -334,13 +347,13 @@ onresize = () => {
 		get('middle').scrollTop = get('middle').scrollHeight;
 	}
 }
-const preview = () => {
-	if(get('msgbox').value[0] == '/') {
-		get('msgbox').classList.add('code');
+const preview = get('msgtext').oninput = () => {
+	if(get('msgtext').value[0] == '/') {
+		get('msgtext').classList.add('code');
 	} else {
-		get('msgbox').classList.remove('code');
+		get('msgtext').classList.remove('code');
 	}
-	get('preview').replaceChildren(...parse(get('msgbox').value));
+	get('preview').replaceChildren(...parse(get('msgtext').value));
 }
 get('scrolldown').onclick = () => {
 	get('middle').scrollTop = get('middle').scrollHeight;
@@ -353,81 +366,77 @@ for(const [type, chars] of types) {
 	button.disabled = true;
 	get('buttons').append(button);
 	button.onclick = () => {
-		const start = get('msgbox').selectionStart;
-		const end = get('msgbox').selectionEnd;
-		const text = get('msgbox').value;
-		get('msgbox').focus();
+		const start = get('msgtext').selectionStart;
+		const end = get('msgtext').selectionEnd;
+		const text = get('msgtext').value;
+		get('msgtext').focus();
 		const color = chars == '##'? get('colorpicker').value: '';
-		get('msgbox').value = text.slice(0, start) + '['+color+chars[0]+text.slice(start, end)+chars[1]+']' + text.slice(end);
-		get('msgbox').setSelectionRange(start+color.length+chars[0].length+1, end+color.length+chars[0].length+1);
-		get('msgbox').oninput();
+		get('msgtext').value = text.slice(0, start) + '['+color+chars[0]+text.slice(start, end)+chars[1]+']' + text.slice(end);
+		get('msgtext').setSelectionRange(start+color.length+chars[0].length+1, end+color.length+chars[0].length+1);
+		get('msgtext').oninput();
 	};
 }
 get('colorpicker').oninput = () => {
 	get('color').style.color = get('colorpicker').value;
 };
-const msgs = [''];
-let index = 0;
-get('msgbox').oninput = () => {
-	msgs[index] = get('msgbox').value;
-	msgs.length = index+1;
-	preview();
-};
+const inputhistory = [''];
+let historyindex = 0;
+let draft = '';
 
-const checkbox = document.querySelector('#style input');
-const textarea = document.querySelector('#style textarea');
-const style = localStorage.getItem('style') ?? '* {\n	--color0: black;\n	--color1: white;\n	--color2: black;\n	--color3: white;\n	--color4: black;\n	--color5: white;\n}';
-checkbox.checked = style[0] == ' ';
-textarea.value = style.trim();
+const stylecheck = document.querySelector('#style input');
+const styletext = document.querySelector('#style textarea');
+const savedstyle = localStorage.getItem('style') ?? '* {\n	--bg-color1: black;\n	--color1: white;\n	--bg-color2: black;\n	--color2: white;\n	--bg-color3: black;\n	--color3: white;\n}';
+stylecheck.checked = savedstyle[0] == ' ';
+styletext.value = savedstyle.trim();
 let stylesheet;
-const update = () => {
+const applystyle = () => {
 	stylesheet ??= document.createElement('style');
-	stylesheet.textContent = textarea.value;
-	if(checkbox.checked) {
+	stylesheet.textContent = styletext.value;
+	if(stylecheck.checked) {
 		document.head.append(stylesheet);
 	} else {
 		stylesheet.remove();
 	}
 };
-update();
+applystyle();
 get('style').oninput = () => {
-	localStorage.setItem('style', (checkbox.checked? ' ': '')+textarea.value);
-	update();
+	localStorage.setItem('style', (stylecheck.checked? ' ': '')+styletext.value);
+	applystyle();
 };
 const audios = {};
 for(const [id, url] of [['room', 'https://cdn.pixabay.com/audio/2022/03/10/audio_56b9fd99e8.mp3'], ['msg', 'https://www.myinstants.com/media/sounds/the-end-meow-by-nekocat-just-3-second-1.mp3']]) {
-	const [checkbox, link, volume, button] = document.querySelectorAll('#'+id+'audio input');
+	const [check, urltext, volume, button] = document.querySelectorAll('#'+id+'audio input');
 	const audio = audios[id] = new Audio();
-	[checkbox.checked, link.value, volume.value] = (localStorage.getItem(id) ?? ' |'+url+'|50').split('|');
-	const update = () => {
-		audio.muted = !checkbox.checked;
+	[check.checked, urltext.value, volume.value] = (localStorage.getItem(id) ?? ' |'+url+'|50').split('|');
+	const applyaudio = () => {
+		audio.muted = !check.checked;
 		audio.volume = volume.value/100;
-		audio.src = link.value;
+		audio.src = urltext.value;
 	}
-	update();
+	applyaudio();
 	get(id+'audio').oninput = e => {
-		localStorage.setItem(id, [checkbox.checked? ' ': '', link.value, volume.value].join('|'));
-		update();
+		localStorage.setItem(id, [check.checked? ' ': '', urltext.value, volume.value].join('|'));
+		applyaudio();
 	}
 	button.onclick = () => audios[id].play();
 }
 socket.on('connect', () => {
+	if(mode == 'kicked') return;
 	get('status').value = '';
-	if(action) {
+	if(mode == 'unjoined') {
 		get('join').disabled = false;
 		get('join').focus();
 	} else {
-		onbeforeunload = () => true;
 		get('send').disabled = false;
 	}
 });
 socket.on('disconnect', e => {
+	if(mode == 'kicked') return;
 	console.log(e);
 	get('status').value = 'disconnected';
-	if(action) {
+	if(mode == 'unjoined') {
 		get('join').disabled = true;
 	} else {
-		onbeforeunload = () => null;
 		get('send').disabled = true;
 	}
 });
@@ -440,6 +449,7 @@ const showfiles = files => {
 		const img = new Image();
 		img.src = url;
 		get('newimages').append(img);
+		img.onload = () => URL.revokeObjectURL(url);
 		img.onerror = img.onclick = () => {
 			URL.revokeObjectURL(url);
 			pending.delete(file);
@@ -450,7 +460,7 @@ const showfiles = files => {
 get('admin').onclick = () => {
 	socket.emit('getfilenames');
 	get('dialog').showModal();
-	get('login')?.focus();
+	get('logintext')?.focus();
 	ondragover = e => {
 		if(!e.dataTransfer.types.includes('Files')) return;
 		e.preventDefault();
@@ -470,24 +480,25 @@ socket.on('getfilenames', filenames => {
 	get('upload').value = 'upload';
 	get('upload').disabled = false;
 	get('oldimages').textContent = '';
+	get('newimages').textContent = '';
 	for(const filename of filenames) {
 		const label = document.createElement('label');
 		label.classList.add('label'+filename.match(/\/(.*)\./)?.[1]);
 		label.dataset.filename = filename;
-		const checkbox = document.createElement('input');
-		checkbox.type = 'checkbox';
+		const check = document.createElement('input');
+		check.type = 'checkbox';
 		const img = new Image();
 		img.src = '/uploads/'+filename;
 		img.onclick = () => {
 			socket.emit('delete', filename);
 		};
-		label.append(img, checkbox);
+		label.append(img, check);
 		get('oldimages').append(label);
 	}
 });
-socket.on('delete', hash => {
-	document.querySelectorAll('.label'+hash).forEach(label => label.remove());
-	document.querySelectorAll('.img'+hash).forEach(img => img.src = 'about:invalid');
+socket.on('delete', filehash => {
+	document.querySelectorAll('.label'+filehash).forEach(label => label.remove());
+	document.querySelectorAll('.img'+filehash).forEach(img => img.src = 'about:invalid');
 });
 get('cancel').onclick = () => {
 	get('dialog').close();
@@ -505,439 +516,371 @@ get('upload').onclick = () => {
 };
 get('share').onclick = () => {
 	for(const label of document.querySelectorAll('#oldimages > label:has(:checked)')) {
-		get('msgbox').value += '[:'+label.dataset.filename+':]';
+		get('msgtext').value += '[:'+label.dataset.filename+':]';
 	}
 	get('cancel').click();
-	get('msgbox').focus();
-	get('msgbox').oninput();
+	get('msgtext').focus();
+	get('msgtext').oninput();
 };
 get('loginform').onsubmit = () => {
-	socket.emit('login', get('login').value);
+	socket.emit('login', get('logintext').value);
 };
 socket.once('login', () => {
 	get('loginform').remove();
 });
 
-socket.on('setcommands', commands => {
-	get('msgbox').onselectionchange = () => {
+socket.on('setcommands', cmds => {
+	get('msgtext').onselectionchange = () => {
 		get('commands').textContent = '';
-		const msg = get('msgbox').value;
+		const msg = get('msgtext').value;
 		if(msg[0] != '/') return;
-		const msgwords = msg.slice(0, get('msgbox').selectionStart).split(' ');
-		const index = msgwords.length-1;
-		for(let i = 0; i < commands.length; i++) {
-			const cmd = commands[i];
+		const msgwords = msg.slice(0, get('msgtext').selectionStart).split(' ');
+		const wordindex = msgwords.length-1;
+		for(let i = 0; i < cmds.length; i++) {
+			const cmd = cmds[i];
 			if(!cmd.startsWith(msgwords[0])) continue;
 			const cmdwords = cmd.split(' ');
-			const b = document.createElement('b');
-			b.textContent = cmdwords[index];
+			const bold = document.createElement('b');
+			bold.textContent = cmdwords[wordindex];
 			const div = document.createElement('div');
 			div.append(
-				cmdwords.slice(0, index).join(' ')+' ',
-				b,
-				' '+cmdwords.slice(index+1).join(' ')
+				cmdwords.slice(0, wordindex).join(' ')+' ',
+				bold,
+				' '+cmdwords.slice(wordindex+1).join(' ')
 			);
 			get('commands').append(div);
-			if(!index) {
+			if(!wordindex) {
 				div.classList.add('clickable');
 				const space = cmdwords.length > 1? ' ': '';
 				div.onclick = () => {
-					get('msgbox').value = cmdwords[0]+space;
-					get('msgbox').focus();
-					get('msgbox').oninput();
+					get('msgtext').value = cmdwords[0]+space;
+					get('msgtext').focus();
+					get('msgtext').oninput();
 				};
 			}
 		}
 	}
-	get('msgbox').onselectionchange();
+	get('msgtext').onselectionchange();
 });
 
 get('join').onclick = () => {
+	let password = '';
+	if(islocked) {
+		password = prompt('password');
+		if(password == null) return;
+	}
+	socket.emit('join', password);
+	onpagehide = () => navigator.sendBeacon('/left/'+socket.id);
+	mode = 'guest';
+	get('join').remove();
+};
+get('msgform').onsubmit = e => {
+	const msg = get('msgtext').value;
+	if(!msg) return;
+	say(msg);
+	inputhistory.push(msg);
+	historyindex = inputhistory.length;
+	get('msgtext').value = '';
+	get('msgtext').focus();
+	preview();
+};
+get('msgtext').onkeydown = e => {
+	if(e.key == 'Enter' && !e.shiftKey) {
+		get('send').click();
+		e.preventDefault();
+	}
+	if(e.ctrlKey) {
+		if(e.key == 'ArrowUp' && historyindex > 0) {
+			if(historyindex == inputhistory.length) {
+				draft = get('msgtext').value;
+			}
+			historyindex--;
+			get('msgtext').value = inputhistory[historyindex];
+		} else if(e.key == 'ArrowDown' && historyindex < inputhistory.length) {
+			historyindex++;
+			get('msgtext').value = inputhistory[historyindex] ?? draft;
+		} else return;
+		e.preventDefault();
+		preview();
+	}
+};
+
+let hinttimer;
+let titletimer;
+let unread = 0;
+socket.on('addmsgs', (batch, side) => {
+	if(!batch.length) return;
+	if(!audios.msg.muted && !document.hasFocus()) {
+		audios.msg.play();
+	}
+	let div;
+	for(const [msg, id, color] of batch) {
+		if(id != undefined && get(side+id)) {
+			div = get(side+id);
+			div.replaceChildren(...parse(msg));
+		} else {
+			div = document.createElement('div');
+			div.classList.add('msg');
+			div.append(...parse(msg));
+			get(side).append(div);
+			if(id != undefined) {
+				div.id = side+id;
+			}
+		}
+		if(color) {
+			div.style.setProperty('--bg-color', color);
+		}
+		if(div.scrollHeight > innerHeight / 2) {
+			const button = document.createElement('input');
+			button.classList.add('showless');
+			button.type = 'button';
+			button.value = 'show less';
+			button.onclick = e => {
+				e.stopPropagation();
+				div.classList.add('truncated');
+				div.onclick = () => {
+					div.classList.remove('truncated');
+					div.onclick = null;
+				}
+			}
+			div.append(button);
+		}
+	}
+	if(!getSelection().toString()) {
+		div.scrollIntoView();
+	}
+	if(side == 'middle') {
+		const clone = div.cloneNode(true);
+		clone.removeAttribute('id');
+		get('scrolldown').replaceChildren(clone);
+		clearTimeout(hinttimer);
+		hinttimer = setTimeout(() => get('scrolldown').replaceChildren('▼'), 3000);
+	}
+	clearInterval(titletimer);
+	if(document.hasFocus()) return;
+	unread++;
+	let showcount = true;
+	const animate = () => {
+		document.title = (showcount? '('+unread+')': '!')+' '+basetitle;
+		showcount = !showcount;
+	};
+	animate();
+	titletimer = setInterval(animate, 1000);
+	onfocus = onmousemove = document.onvisibilitychange = () => {
+		if(document.hidden) return;
+		clearInterval(titletimer);
+		document.title = basetitle;
+		unread = 0;
+		onfocus = onmousemove = document.onvisibilitychange = null;
+	};
+});
+socket.on('removemsgs', (ids, side) => {
+	for(const id of ids) {
+		get(side+id)?.remove();
+	}		
+});
+socket.on('clear', sides => {
+	for(const side of sides) {
+		document.querySelectorAll('#'+side+' > .msg').forEach(elem => elem.remove());
+	}
+});
+
+socket.once('join', hash => {
 	for(const elem of document.querySelectorAll('#msgform [disabled], #buttons [disabled]')) {
 		elem.disabled = false;
 	}
-	if(action == 'join') {
-		socket.emit('join', islocked? prompt('password'): '');
-	} else {
-		socket.emit('host');
+	if(!hash) {
+		get('hide').click();
+		get('msgtext').focus();
+		return;
 	}
-	onbeforeunload = () => true;
-	onpagehide = () => socket.disconnect();
-	action = '';
-	get('join').remove();
-	get('roomform').classList.add('hidden');
-
-	get('msgform').onsubmit = e => {
-		const msg = get('msgbox').value;
-		if(!msg) return;
-		say(msg);
-		msgs[index] = msg;
-		msgs[++index] = '';
-		msgs.length = index+1;
-		get('msgbox').value = '';
-		get('msgbox').focus();
-		preview();
-	};
-	get('msgbox').onkeydown = e => {
-		if(e.key == 'Enter' && !e.shiftKey) {
-			get('send').click();
-			e.preventDefault();
-		}
-		if(e.ctrlKey) {
-			if(e.key == 'ArrowUp' && index > 0) {
-				get('msgbox').value = msgs[--index];
-			} else if(e.key == 'ArrowDown' && index < msgs.length-1) {
-				get('msgbox').value = msgs[++index];
-			} else return;
-			e.preventDefault();
-			preview();
-		}
-	};
-
-	let timeout;
-	let interval;
-	let count = 0;
-	socket.on('addmsgs', (msgs, side) => {
-		if(!msgs.length) return;
-		if(!audios.msg.muted && !document.hasFocus()) {
-			audios.msg.play();
-		}
-		let div;
-		for(const [msg, id, color] of msgs) {
-			if(id != undefined && get(side+id)) {
-				div = get(side+id);
-				div.replaceChildren(...parse(msg));
-			} else {
-				div = document.createElement('div');
-				div.classList.add('msg');
-				div.append(...parse(msg));
-				get(side).append(div);
-				if(id != undefined) {
-					div.id = side+id;
-				}
-			}
-			if(color) {
-				div.style.setProperty('--bg-color', color);
-			}
-			if(div.scrollHeight > innerHeight / 2) {
-				const button = document.createElement('input');
-				button.classList.add('showless');
-				button.type = 'button';
-				button.value = 'show less';
-				button.onclick = e => {
-					e.stopPropagation();
-					div.classList.add('truncated');
-					div.onclick = () => {
-						div.classList.remove('truncated');
-						div.onclick = null;
-					}
-				}
-				div.append(button);
-			}
-		}
-		if(!getSelection().toString()) {
-			div.scrollIntoView();
-		}
-		if(side == 'middle') {
-			const clone = div.cloneNode(true);
-			clone.removeAttribute('id');
-			get('scrolldown').replaceChildren(clone);
-			clearTimeout(timeout);
-			timeout = setTimeout(() => get('scrolldown').replaceChildren('▼'), 3000);
-		}
-		clearInterval(interval);
-		if(document.hasFocus()) return;
-		count++;
-		let bool = true;
-		const animate = () => {
-			document.title = (bool? '('+count+')': '!')+' '+title;
-			bool = !bool;
+	mode = 'host';
+	stylesheet?.remove();
+	const users = new Map([[0, hash]]);
+	get('style').classList.add('hidden');
+	get('codeform').classList.remove('hidden');
+	get('roomsettings').classList.remove('hidden');
+	get('rooms').open = get('personalsettings').open = false;
+	if(innerHeight > 600) {
+		get('roomsettings').open = true;
+	}
+	get('codetext').value = `
+		const defaultnames = ['Maka', 'Lea', 'Kawena', 'Kekoa', 'Waiola', 'Hanalei', 'Kamalani', 'Malina', 'Kanakanui', 'Lilinoe', 'Momi', 'Waipuna', 'Makoa', 'Kalei', 'Loke', 'Ululani', 'Kona', 'Kamaile', 'Maluhia', 'Leinani', 'Kaleinani', 'Mana', 'Kapuni', 'Kealoha', 'Kiele', 'Kulamanu', 'Mokihana', 'Kapono', 'Maunakea', 'Pauahi', 'Kaliko', 'Lei', 'Keola', 'Hualani', 'Kamalu', 'Makana', 'Haunani', 'Kaulana', 'Keahi', 'Kalua', 'Luana', 'Kainalu', 'Makanui', 'Kaimana', 'Punahele', 'Kanoa', 'Alana', 'Maile', 'Melia', 'Mililani', 'Keawe', 'Makai', 'Kailani', 'Momilani', 'Hina', 'Hanohano', 'Kalama', 'Nohea', 'Kainoa', 'Lani', 'Kapulani', 'Uluwehi', 'Kaipo', 'Onaona', 'Koa', 'Kanani', 'Lokelani', 'Pumehana', 'Lehua', 'Kekona', 'Kaluhi', 'Nahenahe', 'Lana', 'Kaihe', 'Puamana', 'Noelani', 'Kawai', 'Leihua', 'Kapua', 'Nani', 'Kaila', 'Puna', 'Kanamu', 'Mamo', 'Keona', 'Wailani', 'Ikaika', 'Aloha', 'Akoni', 'Kawelo', 'Kiani', 'Kamaka', 'Nanea', 'Mahina', 'Kahiau', 'Hekili', 'Hiapo', 'Lono', 'Kaina', 'Pua', 'Kini', 'Kaleo', 'Makamae', 'Kalena', 'Ipo', 'Leilani', 'Kahula', 'Pali', 'Leimamo', 'Keao', 'Manuia', 'Lanakila', 'Palikapu', 'Hiwahiwa', 'Kilohana', 'Keilani', 'Anuhea', 'Kalani'];
+		onjoin = user => {
+			user.name = user.defaultname = defaultnames.shift();
+			users.sendright(users.map(user => [user.id+' '+user.name, user.id]));
+			users.send(user.name+' has joined');
+			user.setcommands(['/nick NAME']);
 		};
-		animate();
-		interval = setInterval(animate, 1000);
-		onfocus = onmousemove = document.onvisibilitychange = () => {
-			if(document.hidden) return;
-			clearInterval(interval);
-			document.title = title;
-			count = 0;
-			onfocus = onmousemove = onvisibilitychange = null;
+		onleave = (user, reason) => {
+			defaultnames.push(user.defaultname);
+			users.unsendright(user.id);
+			users.send(user.name+' has left');
 		};
-	});
-	socket.on('removemsgs', (ids, side) => {
-		for(const id of ids) {
-			get(side+id)?.remove();
-		}		
-	});
-	socket.on('clear', sides => {
-		for(const side of sides) {
-			document.querySelectorAll('#'+side+' > .msg').forEach(elem => elem.remove());
-		}
-	});
-
-	socket.once('kick', reason => {
-		onbeforeunload = null;
-		socket.removeAllListeners('connect');
-		socket.removeAllListeners('disconnect');
-		get('status').value = reason;
-		get('send').disabled = true;
-	});
-
-	socket.once('host', hash => {
-		stylesheet?.remove();
-		socket.removeAllListeners('join');
-		const users = new Map([[0, hash]]);
-		get('style').classList.add('hidden');
-		get('codeform').classList.remove('hidden');
-		get('roomsettings').classList.remove('hidden');
-		get('rooms').open = get('personalsettings').open = false;
-		if(innerHeight > 600) {
-			get('roomsettings').open = true;
-		}
-		get('codebox').value = `
-			const defaultnames = ['Maka', 'Lea', 'Kawena', 'Kekoa', 'Waiola', 'Hanalei', 'Kamalani', 'Malina', 'Kanakanui', 'Lilinoe', 'Momi', 'Waipuna', 'Makoa', 'Kalei', 'Loke', 'Ululani', 'Kona', 'Kamaile', 'Maluhia', 'Leinani', 'Kaleinani', 'Mana', 'Kapuni', 'Kealoha', 'Kiele', 'Kulamanu', 'Mokihana', 'Kapono', 'Maunakea', 'Pauahi', 'Kaliko', 'Lei', 'Keola', 'Hualani', 'Kamalu', 'Makana', 'Haunani', 'Kaulana', 'Keahi', 'Kalua', 'Luana', 'Kainalu', 'Makanui', 'Kaimana', 'Punahele', 'Kanoa', 'Alana', 'Maile', 'Melia', 'Mililani', 'Keawe', 'Makai', 'Kailani', 'Momilani', 'Hina', 'Hanohano', 'Kalama', 'Nohea', 'Kainoa', 'Lani', 'Kapulani', 'Uluwehi', 'Kaipo', 'Onaona', 'Koa', 'Kanani', 'Lokelani', 'Pumehana', 'Lehua', 'Kekona', 'Kaluhi', 'Nahenahe', 'Lana', 'Kaihe', 'Puamana', 'Noelani', 'Kawai', 'Leihua', 'Kapua', 'Nani', 'Kaila', 'Puna', 'Kanamu', 'Mamo', 'Keona', 'Wailani', 'Ikaika', 'Aloha', 'Akoni', 'Kawelo', 'Kiani', 'Kamaka', 'Nanea', 'Mahina', 'Kahiau', 'Hekili', 'Hiapo', 'Lono', 'Kaina', 'Pua', 'Kini', 'Kaleo', 'Makamae', 'Kalena', 'Ipo', 'Leilani', 'Kahula', 'Pali', 'Leimamo', 'Keao', 'Manuia', 'Lanakila', 'Palikapu', 'Hiwahiwa', 'Kilohana', 'Keilani', 'Anuhea', 'Kalani'];
-			onjoin = user => {
-				user.name = user.defaultname = defaultnames.shift();
-				users.sendright(users.map(user => [user.id+' '+user.name, user.id]));
-				users.send(user.name+' has joined');
-				user.setcommands(['/nick NAME']);
-			};
-			onleave = (user, reason) => {
-				defaultnames.push(user.defaultname);
-				users.unsendright(user.id);
-				users.send(user.name+' has left ('+reason+')');
-			};
-			online = user => {
-				users.sendright(user.id+' '+user.name, user.id);
-			};
-			offline = user => {
-				users.sendright(user.id+' ('+user.name+')', user.id);
-			};
-			onhear = (user, cmd, msg) => {
-				if(cmd) {
-					if(['nick', 'name', 'n'].includes(cmd)) {
-						users.send(user.name+' is now known as '+msg);
-						user.name = msg;
-						users.sendright(user.id+' '+user.name, user.id);
-					} else {
-						user.send('invalid command');
-					}
+		online = user => {
+			users.sendright(user.id+' '+user.name, user.id);
+		};
+		offline = user => {
+			users.sendright(user.id+' ('+user.name+')', user.id);
+		};
+		onhear = (user, cmd, msg) => {
+			if(cmd) {
+				if(['kick', 'k'].includes(cmd) && user.admin) {
+					const arr = msg.split(' ');
+					users.get(arr.shift()).kick(arr.join(' '));
+				} else if(['nick', 'name', 'n'].includes(cmd)) {
+					users.send(user.name+' is now known as '+msg);
+					user.name = msg;
+					users.sendright(user.id+' '+user.name, user.id);
 				} else {
-					users.send('[*'+user.name+'*]: '+msg);
+					user.send('invalid command');
 				}
-			}`.slice(1).replace(/^\t{3}/gm, '');
-		get('codebox').setSelectionRange(0, 0);
-		get('codebox').focus();
-		const codes = [];
-		let worker;
-		const run = code => {
-			codes.push(code);
-			const blob = new Blob([`
-				class User {
-					constructor(id, hash) {
-						this.id = id;
-						this.hash = hash;
-					}
-					post(action, ...args) {
-						postMessage([action, [this.id], ...args]);
-					}
-				}
-				class Users extends Array {
-					static get [Symbol.species]() {
-						return Users;
-					}
-					get(val, prop = 'id') {
-						return this.find(user => user[prop] == val);
-					}
-					has(val, prop = 'id') {
-						return this.some(user => user[prop] == val);
-					}
-					post(action, ...args) {
-						postMessage([action, this.map(user => user.id), ...args]);
-					}
-				}
-				for(const side of ['top', 'right', 'bottom', 'left', 'middle', '']) {
-					User.prototype['send'+side] = Users.prototype['send'+side] = function (msg, msgid, color) {
-						this.post('send', [].concat(msg).map(msg => [].concat(msg, msgid ?? [], color ?? []).slice(0, 3)), side || 'middle');
-					}
-					User.prototype['unsend'+side] = Users.prototype['unsend'+side] = function (msgids) {
-						this.post('unsend', [].concat(msgids), side || 'middle');
-					}
-					User.prototype['clear'+side] = Users.prototype['clear'+side] = function () {
-						this.post('clear', side? [side]: ['top', 'right', 'bottom', 'left', 'middle']);
-					}
-				}
-				User.prototype.kick = Users.prototype.kick = function () {
-					this.post('kick');
-				}
-				User.prototype.setcommands = Users.prototype.setcommands = function (commands) {
-					this.post('setcommands', commands);
-				}
-				User.prototype.setcolors = Users.prototype.setcolors = function (colors) {
-					this.post('setcolors', colors);
-				}
-				const users = new Users();
-				${ code };
-				onmessage = ({ data:[event, id, arg] }) => {
-					let user = users.get(id);
-					if(event == 'onjoin') {
-						user = new User(id, arg);
-						users.push(user);
-						this.onjoin?.(user);
-					} else if(!user) {
-						throw Error(event+' failed: '+id+' not found');
-					} else if(event == 'onleave') {
-						users.splice(users.findIndex(user => user.id == id), 1);
-						this.onleave?.(user, arg);
-					} else if(event == 'onhear') {
-						let cmd = '';
-						let msg = arg;
-						if(arg[0] == '/') {
-							[cmd, msg = ''] = arg.slice(1).split(/ (.*)/);
-						}
-						this.onhear?.(user, cmd, msg);
-					} else {
-						this[event]?.(user);
-					}
-				}`.slice(1).replace(/^\t{4}/gm, '')
-			]);
-			const blobURL = (URL ?? webkitURL).createObjectURL(blob, { type: 'application/javascript; charset=utf-8' });
-			worker = new Worker(blobURL);
-			worker.onmessage = e => {
-				socket.emit(...e.data);
-			};
-			worker.onerror = e => {
-				get('codebox').classList.add('error');
-				codes.pop();
-				if(codes.length) {
-					run(codes.at(-1));
-				}
-			};
-			socket.emit('clear', [...users.keys()], ['top', 'right', 'bottom', 'left', 'middle']);
-			users.forEach((hash, id) => worker.postMessage(['onjoin', id, hash]));
-		};
-		run(get('codebox').value);
-		get('codebox').oninput = () => {
-			get('codebox').classList.remove('error');
-		};
-		get('codeform').onsubmit = e => {
-			run(get('codebox').value);
-			get('codebox').focus();
-		};
-		onkeydown = e => {
-			if(e.key == 's' && e.ctrlKey) {
-				e.preventDefault();
-				run(get('codebox').value);
-			}
-		};
-		say = msg => {
-			console.log('0: '+msg);
-			worker.postMessage(['onhear', 0, msg]);
-		};
-		const inputs = [...document.querySelectorAll('#colors > input[type="color"]')];
-		get('colorform').onsubmit = e => {
-			socket.emit('setcolors', inputs.map(input => input.value));
-		};
-		get('passwordform').onsubmit = e => {
-			socket.emit('setpassword', get('password').value);
-		};
-		socket.on('hear', (id, msg) => {
-			console.log(id+': '+msg);
-			worker.postMessage(['onhear', id, msg]);
-		});
-		socket.on('adduser', (id, hash) => {
-			console.log(id+' has joined');
-			users.set(id, hash);
-			worker.postMessage(['onjoin', id, hash]);
-		});
-		socket.on('removeuser', (id, reason) => {
-			console.log(id+' has left');
-			worker.postMessage(['onleave', id, reason]);
-			users.delete(id);
-		});
-		socket.on('online', id => worker.postMessage(['online', id]));
-		socket.on('offline', id => worker.postMessage(['offline', id]));
-		const update = get('colors').oninput = e => {
-			const input = e.target;
-			if(input.classList.contains('background')) {
-				input.previousElementSibling.style.backgroundColor = input.value;
 			} else {
-				input.previousElementSibling.previousElementSibling.style.color = input.value;
+				users.send('[*'+user.name+'*]: '+msg);
+			}
+		}`.slice(1).replace(/^\t{3}/gm, '');
+	get('codetext').setSelectionRange(0, 0);
+	get('codetext').focus();
+	const codehistory = [];
+	let worker;
+	const run = code => {
+		codehistory.push(code);
+		worker?.terminate();
+		worker = new Worker('/worker.js');
+		worker.postMessage(code);
+		worker.onmessage = e => {
+			socket.emit(...e.data);
+		};
+		worker.onerror = e => {
+			get('codetext').classList.add('error');
+			codehistory.pop();
+			if(codehistory.length) {
+				run(codehistory.pop());
 			}
 		};
-		inputs.forEach(input => update({ target:input }));
-		get('colors').oncontextmenu = e => {
-			if(e.target.tagName == 'OUTPUT') {
-				const letters = 'abcdefghijklmnopqrstuvwxyzƿðþæ';//'pbtdʈɖckɡqmɱnɲŋrɽʀβfvθðszʃʒʂçʝxɣχħhɦɬʋjlɓɗɠwɥiyɨʉɯuɪʊeøɵoəɛœɜʌɔæɐaɑɒ';
-				e.target.value = letters[Math.random()*letters.length|0];
-			} else if(e.target.type == 'color') {
-				e.target.value = '#'+Math.floor(Math.random()*16777215).toString(16).padStart(6, '0');
-			} else return;
+		socket.emit('clear', [...users.keys()], ['top', 'right', 'bottom', 'left', 'middle']);
+		users.forEach((hash, id) => worker.postMessage(['onjoin', id, hash]));
+	};
+	run(get('codetext').value);
+	get('codetext').oninput = () => {
+		get('codetext').classList.remove('error');
+	};
+	get('codeform').onsubmit = e => {
+		run(get('codetext').value);
+		get('codetext').focus();
+	};
+	onkeydown = e => {
+		if(e.key == 's' && e.ctrlKey) {
 			e.preventDefault();
-			update(e);
-		};
-		get('colors').onmousedown = a => {
-			if(a.target.type != 'color') return;
-			onmouseup = b => {
-				onmouseup = null;
-				if(b.target.type != 'color') return;
-				[a.target.value, b.target.value] = [b.target.value, a.target.value];
-				update(a);
-				update(b);
-			}
-		};
+			run(get('codetext').value);
+		}
+	};
+	say = msg => {
+		console.log('0: '+msg);
+		worker.postMessage(['onhear', 0, msg]);
+	};
+	const inputs = [...document.querySelectorAll('#colors input[type="color"]')];
+	get('colorform').onsubmit = e => {
+		socket.emit('setcolors', inputs.map(input => input.value));
+	};
+	get('passwordform').onsubmit = e => {
+		socket.emit('setpassword', get('passwordtext').value);
+	};
+	socket.on('hear', (id, msg) => {
+		console.log(id+': '+msg);
+		worker.postMessage(['onhear', id, msg]);
 	});
-
-	socket.once('join', cmds => {
-		socket.removeAllListeners('host');
-		get('msgbox').focus();
+	socket.on('adduser', (id, hash) => {
+		console.log(id+' has joined');
+		users.set(id, hash);
+		worker.postMessage(['onjoin', id, hash]);
 	});
-}
-socket.once('hi', async (rooms, key) => {
+	socket.on('removeuser', (id, reason) => {
+		console.log(id+' has left', reason);
+		worker.postMessage(['onleave', id, reason]);
+		users.delete(id);
+	});
+	socket.on('online', id => worker.postMessage(['online', id]));
+	socket.on('offline', id => worker.postMessage(['offline', id]));
+	const paintswatch = get('colors').oninput = e => {
+		const children = e.target.parentNode.children;
+		children[0].style.backgroundImage = 'linear-gradient(to bottom, '+children[1].value+', '+children[2].value+')';
+		children[0].style.color = children[3].value;
+	};
+	inputs.forEach(input => paintswatch({ target:input }));
+	get('colors').oncontextmenu = e => {
+		if(e.target.tagName == 'OUTPUT') {
+			const letters = 'abcdefghijklmnopqrstuvwxyzƿðþæ';//'pbtdʈɖckɡqmɱnɲŋrɽʀβfvθðszʃʒʂçʝxɣχħhɦɬʋjlɓɗɠwɥiyɨʉɯuɪʊeøɵoəɛœɜʌɔæɐaɑɒ';
+			e.target.value = letters[Math.random()*letters.length|0];
+		} else if(e.target.type == 'color') {
+			e.target.value = '#'+Math.floor(Math.random()*16777215).toString(16).padStart(6, '0');
+		} else return;
+		e.preventDefault();
+		paintswatch(e);
+	};
+	get('colors').onmousedown = down => {
+		if(down.target.type != 'color') return;
+		onmouseup = up => {
+			onmouseup = null;
+			if(up.target.type != 'color') return;
+			[down.target.value, up.target.value] = [up.target.value, down.target.value];
+			paintswatch(down);
+			paintswatch(up);
+		}
+	};
+});
+socket.once('kick', reason => {
+	mode = 'kicked';
+	get('status').value = reason;
+	get('send').disabled = true;
+});
+socket.once('hi', async (roomdata, key) => {
 	socket.once('hi', () => socket.disconnect());
-	rooms = new Map(rooms);
+	const roomlinks = new Map(roomdata);
 	const setcolors = (name, colors) => {
-		const a = rooms.get(name);
-		a.style.backgroundColor = colors[2];
-		a.style.color = colors[3];
-		if(name == here) {
-			for(let i = 0; i < 6; i++) {
-				document.documentElement.style.setProperty('--color'+i, colors[i]);
+		const roomlink = roomlinks.get(name);
+		roomlink.style.backgroundColor = colors[4];
+		roomlink.style.color = colors[5];
+		if(name == roomname) {
+			const vars = ['bg-color1a', 'bg-color1b', 'color1', 'bg-color2a', 'bg-color2b', 'color2', 'bg-color3a', 'bg-color3b', 'color3'];
+			for(let i = 0; i < 9; i++) {
+				document.documentElement.style.setProperty('--'+vars[i], colors[i]);
 			}
 		}
 	};
 	socket.on('setcolors', setcolors);
 	socket.on('setcount', (name, count) => {
-		rooms.get(name).children[0].textContent = count;
+		roomlinks.get(name).children[0].textContent = count;
 	});
 	socket.on('setlock', (name, locked) => {
-		rooms.get(name).children[2].textContent = locked? '🔒': '';
-		if(name == here) {
+		roomlinks.get(name).children[2].textContent = locked? '🔒': '';
+		if(name == roomname) {
 			islocked = locked;
 		}
 	});
 	const addroom = (name, room) => {
-		const a = document.createElement('a');
+		const roomlink = document.createElement('a');
 		for(let i = 0; i < 3; i++) {
 			const span = document.createElement('span');
 			span.textContent = [room.count, name, room.locked? '🔒': ''][i];
 			span.classList.add(['count', 'name', 'lock'][i]);
-			a.append(span);
+			roomlink.append(span);
 		}
-		a.href = '?'+name;
-		if(name == here) {
-			a.id = 'here';
-			if(action) {
-				action = 'join';
-				get('join').value = 'join '+here;
+		roomlink.href = '?'+name;
+		if(name == roomname) {
+			islocked = room.locked;
+			roomlink.id = 'here';
+			if(mode == 'unjoined') {
+				get('join').value = 'join '+roomname;
 			}
 		}
-		get('roomlist').prepend(a);
-		rooms.set(name, a);
+		get('roomlist').prepend(roomlink);
+		roomlinks.set(name, roomlink);
 		setcolors(name, room.colors);
 	};
-	rooms.forEach((room, name) => addroom(name, room));
-	if(action == 'host') {
-		get('join').value = 'host '+here;
+	roomlinks.forEach((room, name) => addroom(name, room));
+	if(mode == 'unjoined' && !roomlinks.has(roomname)) {
+		get('join').value = 'host '+roomname;
 	}
 	socket.on('addroom', (name, room) => {
 		addroom(name, room);
@@ -946,12 +889,11 @@ socket.once('hi', async (rooms, key) => {
 		}
 	});
 	socket.on('removeroom', (name, count) => {
-		if(name == here && action) {
-			action = 'host';
-			get('join').value = 'host '+here;
+		if(name == roomname && mode == 'unjoined') {
+			get('join').value = 'host '+roomname;
 		}
-		rooms[name]?.remove();
-		rooms.delete(name);
+		roomlinks.get(name)?.remove();
+		roomlinks.delete(name);
 	});
 
 	if(!('serviceWorker' in navigator)) return;
@@ -965,46 +907,46 @@ socket.once('hi', async (rooms, key) => {
 	if(!('PushManager' in window) || Notification.permission == 'denied') return;
 	get('notifications').classList.remove('hidden');
 	let subscription = await registration.pushManager.getSubscription();
-	const [checkbox, start, end] = document.querySelectorAll('#notifications input');
-	let subscribed = checkbox.checked = Boolean(subscription);
+	const [notifycheck, starttime, endtime] = document.querySelectorAll('#notifications input');
+	let issubscribed = notifycheck.checked = Boolean(subscription);
 	const channel = new BroadcastChannel('subscription');
 	channel.onmessage = ({ data }) => {
 		if('subscribed' in data) {
-			checkbox.checked = data.subscribed;
+			notifycheck.checked = data.subscribed;
 		} else if('start' in data) {
-			start.value = data.start;
+			starttime.value = data.start;
 		} else if('end' in data) {
-			end.value = data.end;
+			endtime.value = data.end;
 		}
 	};
-	checkbox.oninput = async () => {
-		checkbox.disabled = true;
-		if(checkbox.checked && !subscription) {
+	notifycheck.oninput = async () => {
+		notifycheck.disabled = true;
+		if(notifycheck.checked && !subscription) {
 			const permission = await Notification.requestPermission();
 			if(permission != 'granted') {
-				checkbox.checked = false;
+				notifycheck.checked = false;
 				return;
 			}
 			subscription = await registration.pushManager.subscribe({
 				userVisibleOnly:true,
 				applicationServerKey:Uint8Array.fromBase64(key, { alphabet:'base64url' })
 			});
-			socket.emit('subscribe', subscription, start.value, end.value, new Date().getTimezoneOffset());
-			subscribed = true;
-		} else if(!checkbox.checked && subscription) {
+			socket.emit('subscribe', subscription, starttime.value, endtime.value, new Date().getTimezoneOffset());
+			issubscribed = true;
+		} else if(!notifycheck.checked && subscription) {
 			socket.emit('unsubscribe', subscription.endpoint);
 			subscription.unsubscribe();
 			subscription = null;
-			subscribed = false;
+			issubscribed = false;
 		}
-		channel.postMessage({ subscribed });
-		checkbox.disabled = false;
+		channel.postMessage({ issubscribed });
+		notifycheck.disabled = false;
 	};
-	start.oninput = end.oninput = () => {
-		if(subscribed) {
-			fetch('/subscribe', { method:'POST', headers:{ 'Content-Type': 'application/json' }, body:JSON.stringify([subscription, start.value, end.value]) });
+	starttime.oninput = endtime.oninput = () => {
+		if(issubscribed) {
+			fetch('/subscribe', { method:'POST', headers:{ 'Content-Type': 'application/json' }, body:JSON.stringify([subscription, starttime.value, endtime.value]) });
 		}
-		channel.postMessage({ start:start.value, end:end.value });
+		channel.postMessage({ start:starttime.value, end:endtime.value });
 	};
 });
 </script>
