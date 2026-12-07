@@ -576,7 +576,10 @@ get('join').onclick = () => {
 		if(password == null) return;
 	}
 	socket.emit('join', password);
-	onpagehide = () => navigator.sendBeacon('/left/'+socket.id);
+	onpagehide = () => {
+		navigator.sendBeacon('/left/'+socket.id);
+		socket.disconnect();
+	};
 	mode = 'guest';
 	get('join').remove();
 };
