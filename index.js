@@ -18,7 +18,7 @@ const notify = (title, body, arrs) => {
 			}
 		});
 	}
-}
+};
 const crypto = require('crypto');
 const fs = require('fs');
 fs.rmSync(__dirname+'/public/uploads', { recursive:true, force:true });
@@ -358,8 +358,10 @@ io.on('connection', socket => {
 			return h*60+min;
 		}
 		const arr = [sub, convert(start), convert(end), offset];
+		if(!subscriptions.has(sub.endpoint)) {
+			notify('test', 'boo!', [arr]);
+		}
 		subscriptions.set(sub.endpoint, arr);
-		notify('test', 'boo!', [arr]);
 	});
 	socket.on('unsubscribe', endpoint => {
 		subscriptions.delete(endpoint);
