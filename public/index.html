@@ -12,6 +12,8 @@
 a:focus { text-decoration:none; outline-offset:0; }
 #sidebar, #status, #scrolldown, #msgform, #buttons { background-image:linear-gradient(to bottom, var(--bg-color1a), var(--bg-color1b)); color:var(--color1); }
 body { background-image:linear-gradient(to bottom, var(--bg-color2a), var(--bg-color2b)); color:var(--color2); }
+.resize { touch-action:none; user-select:none; cursor:col-resize !important; }
+.resize * { cursor:col-resize !important; }
 .edge, #commands { background-image:linear-gradient(to bottom, var(--bg-color3a), var(--bg-color3b)); color:var(--color3); }
 
 * { box-sizing:border-box; margin:0; padding:0; tab-size:2; word-break:break-word; background-attachment:fixed }
@@ -25,9 +27,10 @@ dialog::backdrop { background-color:#00000099; }
 .down > input[type="button"] { align-self:center; }
 .stretch { flex:1; min-width:0; min-height:0; }
 .hidden { display:none; }
-details { user-select:none; margin:2px; }
+details { user-select:none; }
 summary { cursor:default; white-space:pre; font-weight:bold; }
 input, textarea, #scrolldown { border:none; outline:1px solid color-mix(in srgb, currentColor 50%, transparent); outline-offset:-1px; }
+:disabled { outline-color:#00000033; }
 textarea { resize:none; }
 #status, textarea, input:not([type="color"]), summary { padding:6px; }
 #middle, .edge:not(:empty), #commands > div, #preview, .msg { padding:3px; }
@@ -36,9 +39,10 @@ textarea { resize:none; }
 #dialog img { height:30px; }
 #dialog:not(:has(#logintext)) > #newimages:empty:before { content:'drop images here'; opacity:.5; font-style:italic; padding:30px; display:block; }
 #loginform ~ #share, #loginform ~ #upload, #oldimages:empty ~ #share, #newimages:empty ~ #upload { display:none; }
-#wrapper { grid-template-rows:auto auto 1fr auto auto auto auto auto; grid-template-columns:auto auto 1fr auto; }
+#wrapper { grid-template-rows:auto auto 1fr auto auto auto auto auto; grid-template-columns:auto auto auto 1fr auto; }
 
-#sidebar { grid-row:1 / -1; overflow-x:hidden; resize:horizontal; width:25vw; }
+#sidebar { z-index:1; grid-row:1 / -1; grid-column:1 / 3;  overflow-x:hidden; width:25vw; padding:2px 5px; }
+.collapse #sidebar { max-width:0; padding:0; }
 #codetext, #style textarea { white-space:pre; scroll-padding:3px; }
 .error { outline-color:#f00; }
 #style textarea, #msgtext { field-sizing:content; }
@@ -54,13 +58,14 @@ textarea { resize:none; }
 #personalsettings > div { margin:0 0 3px 0; }
 label:has(.toggle:not(:checked)) ~ *, .deleted { opacity:.5; }
 .volume { height:10px; z-index:10000; }
-#colors {  }
 #colors input { width:100%; }
 #colors output { text-align:center; }
 #admin { display:block; margin:auto; }
+#handle { z-index:2; grid-row:1 / -1; grid-column:2 / 3; cursor:col-resize; width:10px; background:#00000033 }
+.collapse #handle { width:0; }
 
 #top, #bottom { text-align:center; }
-#status, #top, #bottom, #commands, #preview, #msgform, #buttons { grid-column:2 / -1; }
+#status, #top, #bottom, #commands, #preview, #msgform, #buttons { grid-column:3 / -1; }
 .msg { white-space:pre-wrap; background-color:var(--bg-color); }
 .color { color:var(--color); }
 .truncated, #commands, #scrolldown > .msg { font-size:90%; }
@@ -181,13 +186,14 @@ label:has(.toggle:not(:checked)) ~ *, .deleted { opacity:.5; }
 				<textarea spellcheck="false"></textarea>
 			</div>
 			<div id="notifications" class="hidden flex down">
-				<label><input type="checkbox" class="toggle"> notifications</label>
-				<input type="time" value="10:00">
-				<input type="time" value="22:00">
+				<label><input id="notifycheck" type="checkbox" class="toggle"> notifications</label>
+				<input id="starttime" type="time">
+				<input id="endtime" type="time">
 			</div>
-			<input type="button" id="admin" value="upload">
+			<input type="button" id="admin" value="upload images">
 		</details>
 	</div>
+	<div id="handle"></div>
 	<output id="status"></output>
 	<div id="top" class="edge flex"></div>
 	<div id="left" class="edge scrollable"></div>
@@ -229,33 +235,24 @@ onbeforeunload = e => {
 get('roomform').onsubmit = e => {
 	location.search = encodeURIComponent(get('roomtext').value.trim());
 };
-
-let sidebarwidth = get('sidebar').offsetWidth;
-ontouchstart = e => {
-	let offset = sidebarwidth - e.touches[0].pageX;
-	if(offset < 0) return;
-	ontouchmove = e => {
-		ontouchmove = e => {
-			if(sidebarwidth) {
-				sidebarwidth = e.touches[0].pageX + offset;
-			} else {
-				offset = 0;
-				sidebarwidth = e.touches[0].pageX;
-			}
-			get('sidebar').style.width = sidebarwidth+'px';
-		}
+const resize = width => {
+	get('sidebar').style.width = width+'px';
+	get('show').disabled = width >= 150;
+	get('hide').disabled = width < 150;
+	get('wrapper').classList[width < 10? 'add': 'remove']('collapse');
+};
+get('hide').onclick = () => resize(0);
+get('show').onclick = () => resize(150);
+get('handle').onmousedown = get('handle').ontouchstart = () => {
+	document.body.classList.add('resize');
+	onmousemove = ontouchmove = e => {
+		resize((e.touches? e.touches[0]: e).pageX+5);
 	}
-	ontouchend = () => ontouchmove = ontouchend = null;
+	onmouseup = ontouchend = () => {
+		onmousemove = ontouchmove = onmouseup = ontouchend = null;
+		document.body.classList.remove('resize');
+	};
 };
-get('hide').onclick = () => {
-	sidebarwidth = 0;
-	get('sidebar').style.width = sidebarwidth+'px';
-};
-get('show').onclick = () => {
-	sidebarwidth = window.innerWidth/4;
-	get('sidebar').style.width = sidebarwidth+'px';
-};
-
 const create = (text, type) => {
 	let elem;
 	if(type == 'form') {
@@ -912,50 +909,38 @@ socket.once('hi', async (roomdata, key) => {
 		get('dialog').showModal();
 		showfiles(data.files);
 	});
-
 	if(!('PushManager' in window) || Notification.permission == 'denied') return;
 	get('notifications').classList.remove('hidden');
 	let subscription = await registration.pushManager.getSubscription();
-	const [notifycheck, starttime, endtime] = document.querySelectorAll('#notifications input');
-	let issubscribed = notifycheck.checked = Boolean(subscription);
-	const channel = new BroadcastChannel('subscription');
-	channel.onmessage = ({ data }) => {
-		if('subscribed' in data) {
-			notifycheck.checked = data.subscribed;
-		} else if('start' in data) {
-			starttime.value = data.start;
-		} else if('end' in data) {
-			endtime.value = data.end;
-		}
-	};
-	notifycheck.oninput = async () => {
-		notifycheck.disabled = true;
-		if(notifycheck.checked && !subscription) {
+	let issubscribed = get('notifycheck').checked = Boolean(subscription);
+	[get('starttime').value, get('endtime').value] = (localStorage.getItem('schedule') || '10:00 22:00').split(' ');
+	get('notifycheck').oninput = async () => {
+		get('notifycheck').disabled = true;
+		if(get('notifycheck').checked && !subscription) {
 			const permission = await Notification.requestPermission();
 			if(permission != 'granted') {
-				notifycheck.checked = false;
+				get('notifycheck').checked = false;
 				return;
 			}
 			subscription = await registration.pushManager.subscribe({
 				userVisibleOnly:true,
 				applicationServerKey:Uint8Array.fromBase64(key, { alphabet:'base64url' })
 			});
-			socket.emit('subscribe', subscription, starttime.value, endtime.value, new Date().getTimezoneOffset());
+			socket.emit('subscribe', subscription, get('starttime').value, get('endtime').value, new Date().getTimezoneOffset());
 			issubscribed = true;
-		} else if(!notifycheck.checked && subscription) {
+		} else if(!get('notifycheck').checked && subscription) {
 			socket.emit('unsubscribe', subscription.endpoint);
 			subscription.unsubscribe();
 			subscription = null;
 			issubscribed = false;
 		}
-		channel.postMessage({ issubscribed });
-		notifycheck.disabled = false;
+		get('notifycheck').disabled = false;
 	};
-	starttime.oninput = endtime.oninput = () => {
+	get('starttime').oninput = get('endtime').oninput = () => {
 		if(issubscribed) {
-			fetch('/subscribe', { method:'POST', headers:{ 'Content-Type': 'application/json' }, body:JSON.stringify([subscription, starttime.value, endtime.value]) });
+			socket.emit('subscribe', subscription, get('starttime').value, get('endtime').value, new Date().getTimezoneOffset());
 		}
-		channel.postMessage({ start:starttime.value, end:endtime.value });
+		localStorage.setItem('schedule', get('starttime').value+' '+get('endtime').value);
 	};
 });
 </script>
