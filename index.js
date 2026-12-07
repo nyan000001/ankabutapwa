@@ -150,6 +150,7 @@ io.on('connection', socket => {
 			clearTimeout(ghost.timeout);
 		} else { // users aren't supposed to reconnect after the server has given up on them
 			socket.leave(roomname);
+			socket.disconnect();
 			return;
 		}
 	} else {
