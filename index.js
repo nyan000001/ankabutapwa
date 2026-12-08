@@ -33,10 +33,9 @@ app.post('/left/:id', (req, res) => {
 app.use(express.static(__dirname+'/public'));
 const server = require('http').createServer(app);
 const io = require('socket.io')(server, { maxHttpBufferSize:20e6, connectionStateRecovery:{ maxDisconnectionDuration:60000, skipMiddlewares:true } });
-const defaultcolors = ['#8e3ba5', '#6a3190', '#fff', '#fff', '#fff', '#000', '#fff', '#fff', '#000'];
 const rooms = new Map([
 	['lobby', {
-		users:new Map(), password:'', colors:defaultcolors, msgs:[], emit:function (action, userid, msg) {
+		users:new Map(), password:'', colors:['#8e3ba5', '#6a3190', '#ffffff', '#ffffff', '#ffffff', '#000000', '#000000', '#000000', '#ffffff'], msgs:[], emit:function (action, userid, msg) {
 			const socketid = this.users.get(userid);
 			const ghost = ghosts.get(socketid);
 			if(action == 'adduser') {
@@ -223,8 +222,15 @@ io.on('connection', socket => {
 				return;
 			}
 			ghost.userid = 0;
-			socket.emit('join', ghost.hash);
-			room = { users:new Map([[0, socket.id]]), password:'', colors:defaultcolors, emit:(...args) => io.to(socket.id).emit(...args) };
+			const colors = [];
+			const color = dark => [(Math.random()*64+(dark? 0: 192))|0, (Math.random()*54+(dark? 0: 192))|0, (Math.random()*64+(dark? 45: 192))|0];
+			for (let i = 0; i < 3; i++) {
+				const dark = Math.random() < 0.3;
+				const triplet = [color(dark), color(dark), color(!dark)];
+				colors.push(...triplet.map(rgb => '#'+rgb.map(channel => channel.toString(16).padStart(2, '0')).join('')));
+			}
+			socket.emit('join', ghost.hash, colors);
+			room = { users:new Map([[0, socket.id]]), password:'', colors, emit:(...args) => io.to(socket.id).emit(...args) };
 			rooms.set(roomname, room);
 			io.emit('addroom', roomname, { count:1, locked:false, colors:room.colors });
 			notify('new room', roomname, [...subscriptions.values()]);
