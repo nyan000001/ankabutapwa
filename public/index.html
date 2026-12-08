@@ -7,7 +7,7 @@
 <title>ankabuta pwa</title>
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <style>
-:root { --bg-color1a:#8e3ba5; --bg-color1b:#6a3190; --color1:#fff; --bg-color2a:#fff; --bg-color2b:#fff; --color2:#000; --bg-color3a:#fff; --bg-color3b:#fff; --color3:#000; --bg-color:transparent; --color:var(--color3); }
+:root { --bg-color1a:#ccc; --bg-color1b:#ccc; --color1:#000; --bg-color2a:#fff; --bg-color2b:#fff; --color2:#000; --bg-color3a:#fff; --bg-color3b:#fff; --color3:#000; --bg-color:transparent; --color:var(--color3); }
 :focus { outline:2px solid currentColor; outline-offset:-2px; }
 a:focus { text-decoration:none; outline-offset:0; }
 #sidebar, #status, #scrolldown, #msgform, #buttons { background-image:linear-gradient(to bottom, var(--bg-color1a), var(--bg-color1b)); color:var(--color1); }
@@ -41,11 +41,11 @@ textarea { resize:none; }
 #loginform ~ #share, #loginform ~ #upload, #oldimages:empty ~ #share, #newimages:empty ~ #upload { display:none; }
 #wrapper { grid-template-rows:auto auto 1fr auto auto auto auto auto; grid-template-columns:auto auto auto 1fr auto; }
 
-#sidebar { z-index:1; grid-row:1 / -1; grid-column:1 / 3;  overflow-x:hidden; width:25vw; padding:2px 5px; }
+#sidebar { z-index:1; grid-row:1 / -1; grid-column:1 / 3;  overflow-x:hidden; width:25vw; padding:2px; }
 .collapse #sidebar { max-width:0; padding:0; }
 #codetext, #style textarea { white-space:pre; scroll-padding:3px; }
 .error { outline-color:#f00; }
-#style textarea, #msgtext { field-sizing:content; }
+#style textarea { field-sizing:content; }
 #roomlist { display:table; width:100%; border-spacing:0 2px; }
 #roomlist > a { display:table-row; text-decoration:none; white-space:nowrap; }
 #roomlist > a > * { display:table-cell; padding:4px; }
@@ -67,7 +67,6 @@ label:has(.toggle:not(:checked)) ~ *, .deleted { opacity:.5; }
 #top, #bottom { text-align:center; }
 #status, #top, #bottom, #commands, #preview, #msgform, #buttons { grid-column:3 / -1; }
 .msg { white-space:pre-wrap; background-color:var(--bg-color); }
-.color { color:var(--color); }
 .truncated, #commands, #scrolldown > .msg { font-size:90%; }
 .truncated { max-height:50px; overflow:hidden; cursor:default; opacity:.4; line-height:90%; }
 .truncated:hover { opacity:.8; }
@@ -81,10 +80,11 @@ label:has(.toggle:not(:checked)) ~ *, .deleted { opacity:.5; }
 #scrolldown { display:none; text-align:center; position:fixed; position-anchor:--anchor; bottom:anchor(bottom); justify-self:anchor-center; min-width:calc(anchor-size(width) / 2); max-width:calc(anchor-size(width) - 6px); max-height:20px; margin:3px; overflow:hidden; background-color:ButtonFace; color:ButtonText; padding-top:5px; padding-bottom:20px; }
 #status { border:2px solid currentColor; text-align:center; margin:1px; }
 #status:empty, #commands:empty, #preview:empty { padding:0; margin:0; border:none; }
-#commands > div, #preview { max-height:50px; }
 #commands, #preview { border-top:2px solid var(--color0); overflow:hidden; }
+#commands > div { max-height:50px; }
+#preview { max-height:50vh; border:1px solid currentColor; opacity:.5; }
 #msgform { padding-top:2px; }
-#msgtext { display:block; width:100%; min-height:30px; max-height:200px; font-family:inherit; }
+#msgtext { display:block; width:100%; font-family:inherit; }
 #buttons { overflow-x:auto; }
 #buttons > input { height:100%; flex-shrink:0; }
 
@@ -135,21 +135,21 @@ label:has(.toggle:not(:checked)) ~ *, .deleted { opacity:.5; }
 				<div id="colors" class="flex">
 					<div class="flex down stretch">
 						<output>a</output>
-						<input type="color" value="#000000" class="background">
-						<input type="color" value="#000000" class="background">
-						<input type="color" value="#FFFFFF" class="text">
+						<input type="color" class="background">
+						<input type="color" class="background">
+						<input type="color" class="text">
 					</div>
 					<div class="flex down stretch">
 						<output>a</output>
-						<input type="color" value="#FFFFFF" class="background">
-						<input type="color" value="#FFFFFF" class="background">
-						<input type="color" value="#000000" class="text">
+						<input type="color" class="background">
+						<input type="color" class="background">
+						<input type="color" class="text">
 					</div>
 					<div class="flex down stretch">
 						<output>a</output>
-						<input type="color" value="#FFFFFF" class="background">
-						<input type="color" value="#FFFFFF" class="background">
-						<input type="color" value="#000000" class="text">
+						<input type="color" class="background">
+						<input type="color" class="background">
+						<input type="color" class="text">
 					</div>
 				</div>
 				<input type="submit" value="set colors">
@@ -253,72 +253,81 @@ get('handle').onmousedown = get('handle').ontouchstart = () => {
 		document.body.classList.remove('resize');
 	};
 };
-const create = (text, type) => {
-	let elem;
-	if(type == 'form') {
-		elem = document.createElement('form');
-		const words = text.split('/');
-		const lastword = words.pop();
-		const inputs = [];
-		for(const word of words) {
-			const input = document.createElement('input');
-			input.placeholder = word;
-			elem.append(input);
-			inputs.push(input);
-		}
-		const submit = document.createElement('input');
-		submit.type = 'submit';
-		submit.value = lastword;
-		elem.append(submit);
-		elem.onsubmit = e => {
-			const msg = '/'+e.submitter.value+' '+inputs.map(input => input.value.replaceAll(' ', '\u00A0')).join(' ');
-			say(msg);
-			inputhistory.push(msg);
-			historyindex = inputhistory.length;
-		};
-	} else if(type == 'img') {
-		elem = document.createElement('img');
-		if(/^https?:\/\//.test(text)) {
-			elem.src = text;
-		} else {
-			elem.classList.add('img'+text.match(/\/(.*)\./)?.[1]);
-			elem.src = '/uploads/'+text;
-		}
-	} else if(type == 'link' && /^https?:\/\//.test(text)) {
-		elem = document.createElement('a');
-		const id = text.match(/(?<=^|\.be\/|\/v\/|\?v=|\/embed\/|\/shorts\/)[0-9A-Za-z_-]{11}(?=\b\S*$)/)?.[0];
-		elem.href = id? 'https://youtu.be/'+id: text;
-		elem.textContent = text;
-		if(id) {
-			fetch('https://noembed.com/embed?url='+elem.href).then(x => x.json()).then(x => elem.textContent = x.error ?? x.title ?? text);
-			elem.onclick = e => {
-				e.preventDefault();
-				get('video').style.aspectRatio = text.includes('/shorts/')? '9 / 16': '16 / 9';
-				get('video').classList.remove('hidden');
-				get('video').src = 'https://www.youtube-nocookie.com/embed/'+id;
-			}
-		} else {
-			elem.target = '_blank';
-		}
-	} else if(type == 'code') {
-		elem = document.createElement('span');
-		elem.textContent = text;
-	} else if(type == 'color') {
-		elem = document.createElement('span');
-		elem.classList.add('color');
-		const [color, ...rest] = text.split('#');
-		elem.style.setProperty('--color', '#'+color);
-		elem.append(...parse(rest.join('#')));
-	} else {
-		elem = document.createElement('span');
-		elem.append(...parse(text));
+const scroll = side => {
+	const sel = window.getSelection();
+	if(!sel || !sel.toString() || !(get(side).contains(sel.anchorNode) || get(side).contains(sel.focusNode))) {
+		get(side).scrollTop = get(side).scrollHeight;
 	}
-	elem.classList.add(type);
-	return elem;
 }
+const observer = new ResizeObserver(() => scroll('middle'));
+observer.observe(get('middle'));
 const types = [['color', '##'], ['big', '<>'], ['small', '><'], ['super', '^^'], ['sub', '~~'], ['bold', '**'], ['italic', '//'], ['code', '{}'], ['link', '__'], ['img', '::'], ['form', '[]']];
-const parse = text => {
+const parse = (text, side) => {
 	if(!text) return '';
+	const create = (text, type) => {
+		let elem;
+		if(type == 'form') {
+			elem = document.createElement('form');
+			const words = text.split('/');
+			const lastword = words.pop();
+			const inputs = [];
+			for(const word of words) {
+				const input = document.createElement('input');
+				input.placeholder = word;
+				elem.append(input);
+				inputs.push(input);
+			}
+			const submit = document.createElement('input');
+			submit.type = 'submit';
+			submit.value = lastword;
+			elem.append(submit);
+			elem.onsubmit = e => {
+				const msg = '/'+e.submitter.value+' '+inputs.map(input => input.value.replaceAll(' ', '\u00A0')).join(' ');
+				say(msg);
+				inputhistory.push(msg);
+				historyindex = inputhistory.length;
+			};
+		} else if(type == 'img') {
+			elem = document.createElement('img');
+			if(/^https?:\/\//.test(text)) {
+				elem.src = text;
+			} else {
+				elem.classList.add('img'+text.match(/\/(.*)\./)?.[1]);
+				elem.src = '/uploads/'+text;
+				elem.onload = () => scroll(side);
+			}
+		} else if(type == 'link' && /^https?:\/\//.test(text)) {
+			elem = document.createElement('a');
+			const id = text.match(/(?<=^|\.be\/|\/v\/|\?v=|\/embed\/|\/shorts\/)[0-9A-Za-z_-]{11}(?=\b\S*$)/)?.[0];
+			elem.href = id? 'https://youtu.be/'+id: text;
+			elem.textContent = text;
+			if(id) {
+				fetch('https://noembed.com/embed?url='+elem.href).then(x => x.json()).then(x => elem.textContent = x.error ?? x.title ?? text);
+				elem.onclick = e => {
+					e.preventDefault();
+					get('video').style.aspectRatio = text.includes('/shorts/')? '9 / 16': '16 / 9';
+					get('video').classList.remove('hidden');
+					get('video').src = 'https://www.youtube-nocookie.com/embed/'+id;
+				}
+			} else {
+				elem.target = '_blank';
+			}
+		} else if(type == 'code') {
+			elem = document.createElement('span');
+			elem.textContent = text;
+		} else if(type == 'color') {
+			elem = document.createElement('span');
+			elem.classList.add('color');
+			const [color, ...rest] = text.split('#');
+			elem.style.setProperty('--color', '#'+color);
+			elem.append(...parse(rest.join('#')));
+		} else {
+			elem = document.createElement('span');
+			elem.append(...parse(text));
+		}
+		elem.classList.add(type);
+		return elem;
+	}
 	for(let i = 0; i < text.length; i++) {
 		if(text[i] != '[') continue;
 		const match = types.find(arr => arr[1][0] == text[i+1]);
@@ -338,18 +347,14 @@ const parse = text => {
 	}
 	return [text];
 }
-onresize = () => {
-	if(!getSelection().toString()) {
-		get('middle').scrollTop = get('middle').scrollHeight;
-	}
-}
 const preview = get('msgtext').oninput = () => {
 	if(get('msgtext').value[0] == '/') {
 		get('msgtext').classList.add('code');
 	} else {
 		get('msgtext').classList.remove('code');
 	}
-	get('preview').replaceChildren(...parse(get('msgtext').value));
+	get('preview').replaceChildren(...parse(get('msgtext').value, 'preview'));
+	scroll('middle');
 }
 get('scrolldown').onclick = () => {
 	get('middle').scrollTop = get('middle').scrollHeight;
@@ -362,14 +367,13 @@ for(const [type, chars] of types) {
 	button.disabled = true;
 	get('buttons').append(button);
 	button.onclick = () => {
+		get('msgtext').focus();
 		const start = get('msgtext').selectionStart;
 		const end = get('msgtext').selectionEnd;
-		const text = get('msgtext').value;
-		get('msgtext').focus();
 		const color = chars == '##'? get('colorpicker').value: '';
-		get('msgtext').value = text.slice(0, start) + '['+color+chars[0]+text.slice(start, end)+chars[1]+']' + text.slice(end);
+		const text = '['+color+chars[0]+get('msgtext').value.slice(start, end)+chars[1]+']';
+		document.execCommand('insertText', false, text);
 		get('msgtext').setSelectionRange(start+color.length+chars[0].length+1, end+color.length+chars[0].length+1);
-		get('msgtext').oninput();
 	};
 }
 get('colorpicker').oninput = () => {
@@ -626,11 +630,11 @@ socket.on('addmsgs', (batch, side) => {
 	for(const [msg, id, color] of batch) {
 		if(id != undefined && get(side+id)) {
 			div = get(side+id);
-			div.replaceChildren(...parse(msg));
+			div.replaceChildren(...parse(msg, side));
 		} else {
 			div = document.createElement('div');
 			div.classList.add('msg');
-			div.append(...parse(msg));
+			div.append(...parse(msg, side));
 			get(side).append(div);
 			if(id != undefined) {
 				div.id = side+id;
@@ -655,9 +659,7 @@ socket.on('addmsgs', (batch, side) => {
 			div.append(button);
 		}
 	}
-	if(!getSelection().toString()) {
-		div.scrollIntoView();
-	}
+	scroll(side);
 	if(side == 'middle') {
 		const clone = div.cloneNode(true);
 		clone.removeAttribute('id');
@@ -694,7 +696,7 @@ socket.on('clear', sides => {
 	}
 });
 
-socket.once('join', hash => {
+socket.once('join', (hash, colors) => {
 	for(const elem of document.querySelectorAll('#msgform [disabled], #buttons [disabled]')) {
 		elem.disabled = false;
 	}
@@ -705,6 +707,9 @@ socket.once('join', hash => {
 	}
 	mode = 'host';
 	stylesheet?.remove();
+	for(const elem of document.querySelectorAll('#colorform input[type=color]')) {
+		elem.value = colors.shift();
+	}
 	const users = new Map([[0, hash]]);
 	get('style').classList.add('hidden');
 	get('codeform').classList.remove('hidden');
@@ -747,7 +752,7 @@ socket.once('join', hash => {
 			} else {
 				users.send('[*'+user.name+'*]: '+msg);
 			}
-		}`.slice(1).replace(/^\t{3}/gm, '');
+		}`.slice(1).replace(/^\t{2}/gm, '');
 	get('codetext').setSelectionRange(0, 0);
 	get('codetext').focus();
 	const codehistory = [];
@@ -818,11 +823,13 @@ socket.once('join', hash => {
 	};
 	inputs.forEach(input => paintswatch({ target:input }));
 	get('colors').oncontextmenu = e => {
+		const color = () => '#'+(Math.random()*16777215|0).toString(16).padStart(6, '0');
 		if(e.target.tagName == 'OUTPUT') {
-			const letters = 'abcdefghijklmnopqrstuvwxyzƿðþæ';//'pbtdʈɖckɡqmɱnɲŋrɽʀβfvθðszʃʒʂçʝxɣχħhɦɬʋjlɓɗɠwɥiyɨʉɯuɪʊeøɵoəɛœɜʌɔæɐaɑɒ';
-			e.target.value = letters[Math.random()*letters.length|0];
-		} else if(e.target.type == 'color') {
-			e.target.value = '#'+Math.floor(Math.random()*16777215).toString(16).padStart(6, '0');
+			for(const input of e.target.parentNode.querySelectorAll('input')) {
+				input.value = color();
+			}
+		} else if(e.target.tagName == 'INPUT') {
+			e.target.value = color();
 		} else return;
 		e.preventDefault();
 		paintswatch(e);
@@ -903,6 +910,12 @@ socket.once('hi', async (roomdata, key) => {
 		}
 		roomlinks.get(name)?.remove();
 		roomlinks.delete(name);
+		if(name == roomname) {
+			const vars = ['bg-color1a', 'bg-color1b', 'color1', 'bg-color2a', 'bg-color2b', 'color2', 'bg-color3a', 'bg-color3b', 'color3'];
+			for(let i = 0; i < 9; i++) {
+				document.documentElement.style.removeProperty('--'+vars[i]);
+			}
+		}
 	});
 
 	if(!('serviceWorker' in navigator)) return;
